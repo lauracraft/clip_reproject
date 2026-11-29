@@ -8,6 +8,7 @@ from qgis.core import (
     QgsCoordinateReferenceSystem,
     QgsExpression,
     QgsFeatureRequest,
+    QgsProcessingFeedback,
     QgsVectorLayer,
 )
 
@@ -27,7 +28,8 @@ class Params:
 
 class Processor:
     @staticmethod
-    def process(params):
+    def process(params, feedback=None):
+        feedback = feedback or QgsProcessingFeedback()
         validate(params)
         crs = QgsCoordinateReferenceSystem(f"EPSG:{params.epsg}")
         if not crs.isValid():
@@ -45,13 +47,30 @@ class Processor:
             raise ValueError("Объект не найден")
         boundary = admin.materialize(QgsFeatureRequest().setFilterFids(admin.selectedFeatureIds()))
         outputs = []
-        for source in sorted(Path(params.osm_dir).glob("*.shp")):
+        sources = sorted(Path(params.osm_dir).glob("*.shp"))
+        for index, source in enumerate(sources):
+            if feedback.isCanceled():
+                raise RuntimeError("Обработка отменена")
+            feedback.pushInfo(f"Обработка {source.name}")
             clipped = str(Path(params.result_dir) / f"clipped_{source.name}")
             projected = str(Path(params.result_dir) / f"reprojected_{source.name}")
-            processing.run("native:clip", {"INPUT": str(source), "OVERLAY": boundary,
-                                          "OUTPUT": clipped})
-            processing.run("native:reprojectlayer", {"INPUT": clipped,
-                "TARGET_CRS": crs,
-                "OUTPUT": projected})
+            try:
+                processing.run(
+                    "native:clip",
+                    {"INPUT": str(source), "OVERLAY": boundary, "OUTPUT": clipped},
+                    feedback=feedback,
+                )
+                if feedback.isCanceled():
+                    raise RuntimeError("Обработка отменена")
+                processing.run(
+                    "native:reprojectlayer",
+                    {"INPUT": clipped, "TARGET_CRS": crs, "OUTPUT": projected},
+                    feedback=feedback,
+                )
+                if feedback.isCanceled():
+                    raise RuntimeError("Обработка отменена")
+            except Exception as exc:
+                raise RuntimeError(f"Ошибка обработки {source.name}: {exc}") from exc
+            feedback.setProgress(100 * (index + 1) / len(sources))
             outputs.append(projected)
         return outputs
