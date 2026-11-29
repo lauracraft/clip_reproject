@@ -18,12 +18,19 @@ class ValidationTests(unittest.TestCase):
             admin = root / "admin.shp"
             admin.touch()
             params = SimpleNamespace(
-                osm_dir=str(source), admin_path=str(admin), field_name="name",
-                attr_value="City", epsg="4326", result_dir=str(output)
+                osm_dir=str(source),
+                admin_path=str(admin),
+                field_name="name",
+                attr_value="City",
+                epsg="4326",
+                result_dir=str(output),
             )
             validate(params)
-            for field, value in [("epsg", "abc"), ("field_name", ""),
-                                 ("result_dir", str(source))]:
+            for field, value in [
+                ("epsg", "abc"),
+                ("field_name", ""),
+                ("result_dir", str(source)),
+            ]:
                 with self.subTest(field=field):
                     invalid = SimpleNamespace(**vars(params))
                     setattr(invalid, field, value)
