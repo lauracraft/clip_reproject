@@ -12,6 +12,9 @@ from qgis.core import (
 )
 
 
+from .validation import validate
+
+
 @dataclass(frozen=True)
 class Params:
     osm_dir: str
@@ -25,9 +28,15 @@ class Params:
 class Processor:
     @staticmethod
     def process(params):
+        validate(params)
+        crs = QgsCoordinateReferenceSystem(f"EPSG:{params.epsg}")
+        if not crs.isValid():
+            raise ValueError("Неизвестный код EPSG")
         admin = QgsVectorLayer(params.admin_path, "admin_boundary", "ogr")
         if not admin.isValid():
             raise ValueError("Не удалось загрузить границу")
+        if admin.fields().indexFromName(params.field_name) < 0:
+            raise ValueError("Поле не найдено")
         expression = QgsExpression.createFieldEqualityExpression(
             params.field_name, params.attr_value
         )
@@ -42,7 +51,7 @@ class Processor:
             processing.run("native:clip", {"INPUT": str(source), "OVERLAY": boundary,
                                           "OUTPUT": clipped})
             processing.run("native:reprojectlayer", {"INPUT": clipped,
-                "TARGET_CRS": QgsCoordinateReferenceSystem(f"EPSG:{params.epsg}"),
+                "TARGET_CRS": crs,
                 "OUTPUT": projected})
             outputs.append(projected)
         return outputs

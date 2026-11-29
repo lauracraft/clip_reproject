@@ -6,7 +6,7 @@ from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import QAction, QMessageBox
 
 from .clip_reproject_dialog import ClipReprojectDialog
-from .processor import Params, Processor
+from .processor import Processor
 
 
 class ClipReproject:
@@ -29,14 +29,7 @@ class ClipReproject:
         dlg = ClipReprojectDialog(self.iface.mainWindow())
         if not dlg.exec_():
             return
-        params = Params(
-            dlg.osm_path.filePath(),
-            dlg.adm_shp.filePath(),
-            dlg.field_name.text(),
-            dlg.attr_value.text(),
-            dlg.epsg_code.text(),
-            dlg.result_path.filePath(),
-        )
+        params = dlg.parameters()
         try:
             Processor.process(params)
         except Exception as exc:
