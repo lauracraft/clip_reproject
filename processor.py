@@ -38,7 +38,9 @@ class Processor:
             raise ValueError("Не удалось загрузить границу")
         if admin.fields().indexFromName(params.field_name) < 0:
             raise ValueError("Поле не найдено")
-        expression = QgsExpression.createFieldEqualityExpression(params.field_name, params.attr_value)
+        expression = QgsExpression.createFieldEqualityExpression(
+            params.field_name, params.attr_value
+        )
         admin.selectByExpression(expression)
         if not admin.selectedFeatureCount():
             raise ValueError("Объект не найден")

@@ -44,6 +44,8 @@ class ClipReproject:
             QMessageBox.critical(dlg, "Ошибка", str(exc))
         else:
             QgsMessageLog.logMessage(f"Готово: {len(outputs)} слоёв", "Clip Reproject")
-            QMessageBox.information(dlg, "Успех", f"Обработано слоёв: {len(outputs)}")
+            QMessageBox.information(
+                dlg, "Успех", f"Обработано слоёв: {len(outputs)}"
+            )
         finally:
             progress.close()
