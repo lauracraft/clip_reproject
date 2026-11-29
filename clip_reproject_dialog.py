@@ -2,10 +2,10 @@
 
 from pathlib import Path
 
-from qgis.PyQt import QtWidgets, uic
-from qgis.PyQt.QtGui import QIntValidator
 from qgis.core import QgsCoordinateReferenceSystem
 from qgis.gui import QgsFileWidget
+from qgis.PyQt import QtWidgets, uic
+from qgis.PyQt.QtGui import QIntValidator
 
 from .processor import Params
 from .validation import validate

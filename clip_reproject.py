@@ -2,9 +2,9 @@
 
 from pathlib import Path
 
+from qgis.core import Qgis, QgsMessageLog, QgsProcessingFeedback
 from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import QAction, QMessageBox, QProgressDialog
-from qgis.core import Qgis, QgsMessageLog, QgsProcessingFeedback
 
 from .clip_reproject_dialog import ClipReprojectDialog
 from .processor import Processor
@@ -44,8 +44,6 @@ class ClipReproject:
             QMessageBox.critical(dlg, "Ошибка", str(exc))
         else:
             QgsMessageLog.logMessage(f"Готово: {len(outputs)} слоёв", "Clip Reproject")
-            QMessageBox.information(
-                dlg, "Успех", f"Обработано слоёв: {len(outputs)}"
-            )
+            QMessageBox.information(dlg, "Успех", f"Обработано слоёв: {len(outputs)}")
         finally:
             progress.close()
