@@ -3,7 +3,8 @@
 from pathlib import Path
 
 from qgis.PyQt.QtGui import QIcon
-from qgis.PyQt.QtWidgets import QAction, QMessageBox
+from qgis.PyQt.QtWidgets import QAction, QMessageBox, QProgressDialog
+from qgis.core import Qgis, QgsMessageLog, QgsProcessingFeedback
 
 from .clip_reproject_dialog import ClipReprojectDialog
 from .processor import Processor
@@ -30,9 +31,19 @@ class ClipReproject:
         if not dlg.exec_():
             return
         params = dlg.parameters()
+        progress = QProgressDialog("Геообработка…", "Отмена", 0, 100, dlg)
+        progress.setMinimumDuration(0)
+        feedback = QgsProcessingFeedback()
+        feedback.progressChanged.connect(lambda value: progress.setValue(int(value)))
+        progress.canceled.connect(feedback.cancel)
+        progress.show()
         try:
-            Processor.process(params)
+            outputs = Processor.process(params, feedback)
         except Exception as exc:
+            QgsMessageLog.logMessage(str(exc), "Clip Reproject", Qgis.Critical)
             QMessageBox.critical(dlg, "Ошибка", str(exc))
         else:
-            QMessageBox.information(dlg, "Успех", "Обработка завершена!")
+            QgsMessageLog.logMessage(f"Готово: {len(outputs)} слоёв", "Clip Reproject")
+            QMessageBox.information(dlg, "Успех", f"Обработано слоёв: {len(outputs)}")
+        finally:
+            progress.close()
