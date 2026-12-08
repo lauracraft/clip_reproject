@@ -5,13 +5,28 @@ from tempfile import NamedTemporaryFile
 
 
 def shapefiles(directory):
+    """Находит SHP непосредственно в каталоге и сортирует их по имени.
+
+    Args:
+        directory: Путь к существующему каталогу.
+
+    Returns:
+        Список объектов Path для найденных SHP.
+    """
     return sorted(
         p for p in Path(directory).iterdir() if p.is_file() and p.suffix.lower() == ".shp"
     )
 
 
 def validate(params):
-    """Проверки без QGIS; не создаёт папки при редактировании формы."""
+    """Проверяет обязательные параметры и пути без обращения к QGIS.
+
+    Args:
+        params: Параметры обработки с путями и значениями формы.
+
+    Raises:
+        ValueError: Не заполнено поле или некорректен путь либо код EPSG.
+    """
     for value, label in (
         (params.osm_dir, "папку OSM"),
         (params.admin_path, "файл границы"),
@@ -40,7 +55,15 @@ def validate(params):
 
 
 def check_output(directory, create=False):
-    """Проверяет запись временного файла; создаёт каталог только при запуске."""
+    """Проверяет возможность записи временного файла.
+
+    Args:
+        directory: Путь к выходному каталогу.
+        create: Создавать ли отсутствующий каталог.
+
+    Raises:
+        ValueError: Каталог нельзя создать или использовать для записи.
+    """
     directory = Path(directory)
     try:
         if create:
@@ -60,7 +83,18 @@ def check_output(directory, create=False):
 
 
 def validate_spatial(params, create_output=False):
-    """Полная проверка в QGIS. Возвращает выбранную границу, CRS и входные файлы."""
+    """Проверяет пространственные данные и подготавливает границу обрезки.
+
+    Args:
+        params: Параметры обработки.
+        create_output: Создавать ли каталог результата.
+
+    Returns:
+        Кортеж из выбранной границы, целевой CRS и списка входных путей.
+
+    Raises:
+        ValueError: Некорректные слои, атрибуты, CRS или выходной каталог.
+    """
     from qgis.core import (
         QgsCoordinateReferenceSystem,
         QgsExpression,
