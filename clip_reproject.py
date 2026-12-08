@@ -44,7 +44,9 @@ class ClipReproject:
             progress.setMinimumDuration(0)
             progress.setAutoClose(False)
             progress.setAutoReset(False)
-            feedback.progressChanged.connect(lambda value, widget=progress: widget.setValue(int(value)))
+            feedback.progressChanged.connect(
+                lambda value, widget=progress: widget.setValue(int(value))
+            )
             progress.canceled.connect(feedback.cancel)
             progress.setValue(0)
             progress.show()
