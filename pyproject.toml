@@ -6,3 +6,12 @@ extend-exclude = ["help", "test"]
 select = ["E", "F", "W", "I", "B"]
 [tool.ruff.format]
 quote-style = "double"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+# Файлы плагина находятся непосредственно в корне репозитория.
+source = ["."]
+omit = ["*/resources.py", "*/__init__.py", "*/tests/*", "*/test/*", "*/scripts/*", "*/help/*", "*/i18n/*"]
