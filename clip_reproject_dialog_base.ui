@@ -2,174 +2,122 @@
 <ui version="4.0">
   <class>Dialog</class>
   <widget class="QDialog" name="Dialog">
+    <property name="windowTitle">
+      <string>Clip Reproject — практическая работа №3</string>
+    </property>
     <property name="geometry">
       <rect>
         <x>0</x>
         <y>0</y>
-        <width>401</width>
-        <height>350</height>
+        <width>560</width>
+        <height>370</height>
       </rect>
     </property>
-    <property name="windowTitle">
-      <string>Clip Reproject</string>
-    </property>
-    <widget class="QDialogButtonBox" name="buttonBox">
-      <property name="geometry">
-        <rect>
-          <x>30</x>
-          <y>290</y>
-          <width>341</width>
-          <height>32</height>
-        </rect>
-      </property>
-      <property name="orientation">
-        <enum>Qt::Horizontal</enum>
-      </property>
-      <property name="standardButtons">
-        <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
-      </property>
-    </widget>
-    <widget class="QLineEdit" name="field_name">
-      <property name="geometry">
-        <rect>
-          <x>70</x>
-          <y>160</y>
-          <width>113</width>
-          <height>22</height>
-        </rect>
-      </property>
-    </widget>
-    <widget class="QgsFileWidget" name="osm_path">
-      <property name="geometry">
-        <rect>
-          <x>70</x>
-          <y>60</y>
-          <width>251</width>
-          <height>27</height>
-        </rect>
-      </property>
-    </widget>
-    <widget class="QLabel" name="label">
-      <property name="geometry">
-        <rect>
-          <x>70</x>
-          <y>40</y>
-          <width>141</width>
-          <height>16</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string>Путь к SHP файлам</string>
-      </property>
-    </widget>
-    <widget class="QgsFileWidget" name="adm_shp">
-      <property name="geometry">
-        <rect>
-          <x>70</x>
-          <y>110</y>
-          <width>251</width>
-          <height>27</height>
-        </rect>
-      </property>
-    </widget>
-    <widget class="QLabel" name="label_2">
-      <property name="geometry">
-        <rect>
-          <x>70</x>
-          <y>90</y>
-          <width>211</width>
-          <height>20</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string>Путь к файлу с границей области</string>
-      </property>
-    </widget>
-    <widget class="QLineEdit" name="attr_value">
-      <property name="geometry">
-        <rect>
-          <x>210</x>
-          <y>160</y>
-          <width>113</width>
-          <height>22</height>
-        </rect>
-      </property>
-    </widget>
-    <widget class="QgsFileWidget" name="result_path">
-      <property name="geometry">
-        <rect>
-          <x>70</x>
-          <y>260</y>
-          <width>251</width>
-          <height>27</height>
-        </rect>
-      </property>
-    </widget>
-    <widget class="QLabel" name="label_3">
-      <property name="geometry">
-        <rect>
-          <x>70</x>
-          <y>240</y>
-          <width>211</width>
-          <height>20</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string>Путь для сохранения результата</string>
-      </property>
-    </widget>
-    <widget class="QLabel" name="label_4">
-      <property name="geometry">
-        <rect>
-          <x>70</x>
-          <y>140</y>
-          <width>111</width>
-          <height>20</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string>Атрибут фильтра</string>
-      </property>
-    </widget>
-    <widget class="QLabel" name="label_5">
-      <property name="geometry">
-        <rect>
-          <x>210</x>
-          <y>140</y>
-          <width>111</width>
-          <height>20</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string>Значение фильтра</string>
-      </property>
-    </widget>
-    <widget class="QLabel" name="epsg_label">
-      <property name="geometry">
-        <rect>
-          <x>70</x>
-          <y>190</y>
-          <width>250</width>
-          <height>20</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string>Код EPSG целевой системы координат</string>
-      </property>
-    </widget>
-    <widget class="QLineEdit" name="epsg_code">
-      <property name="geometry">
-        <rect>
-          <x>70</x>
-          <y>210</y>
-          <width>251</width>
-          <height>24</height>
-        </rect>
-      </property>
-      <property name="text">
-        <string>4326</string>
-      </property>
-    </widget>
+    <layout class="QVBoxLayout" name="verticalLayout">
+      <item>
+        <layout class="QFormLayout" name="formLayout">
+          <item row="0" column="0">
+            <widget class="QLabel" name="label_0">
+              <property name="text">
+                <string>Папка с SHP-файлами</string>
+              </property>
+            </widget>
+          </item>
+          <item row="0" column="1">
+            <widget class="QgsFileWidget" name="osm_path" />
+          </item>
+          <item row="1" column="0">
+            <widget class="QLabel" name="label_1">
+              <property name="text">
+                <string>Файл административной границы</string>
+              </property>
+            </widget>
+          </item>
+          <item row="1" column="1">
+            <widget class="QgsFileWidget" name="adm_shp" />
+          </item>
+          <item row="2" column="0">
+            <widget class="QLabel" name="label_2">
+              <property name="text">
+                <string>Название поля атрибута</string>
+              </property>
+            </widget>
+          </item>
+          <item row="2" column="1">
+            <widget class="QLineEdit" name="field_name">
+              <property name="placeholderText">
+                <string>Например: ref</string>
+              </property>
+            </widget>
+          </item>
+          <item row="3" column="0">
+            <widget class="QLabel" name="label_3">
+              <property name="text">
+                <string>Значение атрибута</string>
+              </property>
+            </widget>
+          </item>
+          <item row="3" column="1">
+            <widget class="QLineEdit" name="attr_value">
+              <property name="placeholderText">
+                <string>Например: RU-NVS</string>
+              </property>
+            </widget>
+          </item>
+          <item row="4" column="0">
+            <widget class="QLabel" name="label_4">
+              <property name="text">
+                <string>Код EPSG целевой CRS</string>
+              </property>
+            </widget>
+          </item>
+          <item row="4" column="1">
+            <widget class="QLineEdit" name="epsg_code">
+              <property name="text">
+                <string>4326</string>
+              </property>
+            </widget>
+          </item>
+          <item row="5" column="0">
+            <widget class="QLabel" name="label_5">
+              <property name="text">
+                <string>Папка результатов</string>
+              </property>
+            </widget>
+          </item>
+          <item row="5" column="1">
+            <widget class="QgsFileWidget" name="result_path" />
+          </item>
+        </layout>
+      </item>
+      <item>
+        <widget class="QCheckBox" name="show_results">
+          <property name="text">
+            <string>Отобразить результаты на карте</string>
+          </property>
+          <property name="checked">
+            <bool>true</bool>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QLabel" name="status_label">
+          <property name="text">
+            <string>Заполните параметры обработки.</string>
+          </property>
+          <property name="wordWrap">
+            <bool>true</bool>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QDialogButtonBox" name="buttonBox">
+          <property name="standardButtons">
+            <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
+          </property>
+        </widget>
+      </item>
+    </layout>
   </widget>
   <customwidgets>
     <customwidget>
@@ -179,38 +127,5 @@
     </customwidget>
   </customwidgets>
   <resources />
-  <connections>
-    <connection>
-      <sender>buttonBox</sender>
-      <signal>accepted()</signal>
-      <receiver>Dialog</receiver>
-      <slot>accept()</slot>
-      <hints>
-        <hint type="sourcelabel">
-          <x>248</x>
-          <y>254</y>
-        </hint>
-        <hint type="destinationlabel">
-          <x>157</x>
-          <y>274</y>
-        </hint>
-      </hints>
-    </connection>
-    <connection>
-      <sender>buttonBox</sender>
-      <signal>rejected()</signal>
-      <receiver>Dialog</receiver>
-      <slot>reject()</slot>
-      <hints>
-        <hint type="sourcelabel">
-          <x>316</x>
-          <y>260</y>
-        </hint>
-        <hint type="destinationlabel">
-          <x>286</x>
-          <y>274</y>
-        </hint>
-      </hints>
-    </connection>
-  </connections>
+  <connections />
 </ui>
