@@ -16,7 +16,10 @@ FORM_CLASS, _ = uic.loadUiType(str(Path(__file__).with_name("clip_reproject_dial
 
 
 class ClipReprojectDialog(QtWidgets.QDialog, FORM_CLASS):
+    """Диалог ввода параметров с предварительной валидацией."""
+
     def __init__(self, parent=None):
+        """Настраивает поля, валидатор и сигналы формы."""
         super().__init__(parent)
         self.setupUi(self)
         self.epsg_code.setValidator(QIntValidator(1, 2147483647, self))
@@ -39,6 +42,11 @@ class ClipReprojectDialog(QtWidgets.QDialog, FORM_CLASS):
         self.check_inputs()
 
     def parameters(self):
+        """Считывает форму и удаляет внешние пробелы.
+
+        Returns:
+            Объект Params с текущими значениями полей.
+        """
         return Params(
             self.osm_path.filePath().strip(),
             self.adm_shp.filePath().strip(),
@@ -50,12 +58,18 @@ class ClipReprojectDialog(QtWidgets.QDialog, FORM_CLASS):
         )
 
     def schedule_check(self, *_):
+        """Блокирует запуск и планирует проверку после изменения формы."""
         self.ok_button.setEnabled(False)
         self.status_label.setText("Проверка входных данных…")
         self.status_label.setStyleSheet("")
         self.timer.start()
 
     def check_inputs(self):
+        """Проверяет поля, отображает статус и управляет кнопкой OK.
+
+        Returns:
+            True, если параметры корректны; иначе False.
+        """
         try:
             validate_spatial(self.parameters())
         except ValueError as exc:
@@ -75,6 +89,7 @@ class ClipReprojectDialog(QtWidgets.QDialog, FORM_CLASS):
         return True
 
     def accept(self):
+        """Повторно проверяет форму перед подтверждением диалога."""
         self.timer.stop()
         if not self.check_inputs():
             QtWidgets.QMessageBox.warning(self, "Ошибка ввода", self.status_label.text())

@@ -11,6 +11,8 @@ from .validation import validate_spatial
 
 @dataclass(frozen=True)
 class Params:
+    """Входные пути, атрибут отбора, целевая CRS и режим отображения."""
+
     osm_dir: str
     admin_path: str
     field_name: str
@@ -25,8 +27,24 @@ class ProcessingCancelled(RuntimeError):
 
 
 class Processor:
+    """Управляет последовательностью операций геообработки без интерфейса."""
+
     @staticmethod
     def process(params, feedback=None):
+        """Обрезает входные SHP и перепроецирует их в целевую CRS.
+
+        Args:
+            params: Параметры обработки Params.
+            feedback: Объект QgsProcessingFeedback или None.
+
+        Returns:
+            Список путей к перепроецированным SHP.
+
+        Raises:
+            ValueError: Некорректные параметры или пространственные данные.
+            ProcessingCancelled: Пользователь отменил обработку.
+            RuntimeError: Ошибка алгоритма геообработки.
+        """
         if feedback is None:
             feedback = QgsProcessingFeedback()
         boundary, target_crs, sources = validate_spatial(params, create_output=True)
